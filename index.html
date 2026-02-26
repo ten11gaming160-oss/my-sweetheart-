@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(-45deg,#ff4d6d,#ff758f,#ffb3c6,#ff4d6d);
+background-size:400% 400%;
+animation: gradient 12s ease infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:90%;
+max-width:500px;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.page{
+display:none;
+animation: fade 0.6s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(15px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h2, p{
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.next{
+background:white;
+color:#ff4d6d;
+font-weight:600;
+}
+
+.next:hover{
+transform:scale(1.08);
+}
+
+#yes{
+background:#00ff88;
+font-weight:bold;
+}
+
+#no{
+background:#ff1744;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(0.6);}
+100%{transform:translateY(-110vh) scale(1.4);}
+}
+
+.music-btn{
+position:fixed;
+top:15px;
+right:15px;
+background:rgba(255,255,255,0.2);
+border:none;
+padding:8px 15px;
+border-radius:20px;
+color:white;
+cursor:pointer;
+backdrop-filter:blur(5px);
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h2>hy baby 😍😍</h2>
+<button class="next" onclick="nextPage(2)">Next ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h2>iam your bandar😝😝</h2>
+<button class="next" onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<p>
+i really love you bacha❣️❣️ye 3sal kese gujar gye pata hi nahi chala in 3salo me pata nahi kitni bar hum lade h kitni bar ghussa hue kitni bar ek dusre ko manaya . ye wakt mere liy bahut sukoon bhara raha 😍😍😇😇 tum mere liy utne hi important ho jitna ki ek fish ko jarurat hoti h pani ki jese fish tadpti h vese hi mera hal hota h 🥺🥺🥺
+</p>
+<button class="next" onclick="nextPage(4)">Next ❤️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<p>
+mujhe neend nahi aati jb tk m tumse bat nahi kr leta 😔😔😔 i really love you ❣️❣️ m chahta hu ki hum dono puri life aise hi rahe 🤗🤗🤗 m tumhe har khushi dunga jo tum chahogi m tumhara bacho ki tarah khayal rakhunga 🤗🤗🤗
+</p>
+<button class="next" onclick="nextPage(5)">Next ❤️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+<h2>tum mere sath puri life gujar sakti ho kya?? 🥺🥺🥺</h2>
+<br>
+<button id="yes" onclick="celebrate()">Yes 💖</button>
+<button id="no">No 😭</button>
+</div>
+
+</div>
+
+<script>
+function nextPage(num){
+let pages=document.getElementsByClassName("page");
+for(let i=0;i<pages.length;i++){
+pages[i].classList.remove("active");
+}
+document.getElementById("page"+num).classList.add("active");
+}
+
+function celebrate(){
+alert("YAYYYY ❤️ I LOVE YOUUU 😭💖");
+}
+
+function toggleMusic(){
+let music=document.getElementById("bgMusic");
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(function(){heart.remove();},6000);
+},400);
+
+let noBtn=document.getElementById("no");
+noBtn.addEventListener("click",function(){
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-50);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+</script>
+
+</body>
+</html>
